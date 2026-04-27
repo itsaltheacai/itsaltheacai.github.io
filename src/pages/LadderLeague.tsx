@@ -183,7 +183,7 @@ export default function LadderLeague() {
       </div>
       <Link to="/ladder-league-rules"><div className="py-6 text-white underline items-center">Full Ladder League Format and Rules</div></Link>
 			<hr className="border-white my-4 w-80 pb-4" />
-      <div ref={titleRef} className="text-white text-4xl py-4 pt-4 antonFont">WINTER LADDER LEAGUE</div>
+      <div ref={titleRef} className="text-white text-4xl py-4 pt-4 antonFont">SPRING LADDER LEAGUE</div>
       <div className="flex flex-row mx-5 my-5">
       <div className="text-white mx-5 my-2 self-center text-md font-bold">Choose Level: </div>
       <RadioGroup id="radioX" value={activeLvlTab} onValueChange={(val) => setActiveLvlTab(val)} orientation="horizontal" className="flex gap-3">
