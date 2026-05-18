@@ -16,7 +16,7 @@ export default function Standings(props: any) {
           <TableHeader className="antonFont">
             <TableRow>
               <TableHead className="md:w-[150px] text-center">PS</TableHead>
-              <TableHead className="w-[150px] md:w-[300px] md:text-center">Player</TableHead>
+              <TableHead className="w-[150px] md:w-[300px] md:text-center">{props.leagueType === 'mixed' ? 'Team' : 'Player'}</TableHead>
               <TableHead className="md:w-[150px] text-center">W</TableHead>
               <TableHead className="md:w-[150px] text-center">L</TableHead>
               <TableHead className="md:w-[150px] text-center">PE</TableHead>

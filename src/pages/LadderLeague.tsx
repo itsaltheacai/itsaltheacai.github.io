@@ -11,6 +11,7 @@ import ScrollToTop from "@/core/ScrollToTop";
 import {Link, useLocation, useNavigate, useParams} from "react-router-dom";
 // import { useIsMobile } from "@/lib/isMobile";
 import {
+  merge2PalyersInto1Team,
   getMatchSheetUrlInfo,
   // getAvailableLevels,
   // getMatchSheetUrlBasedOnLvl,
@@ -19,6 +20,7 @@ import {
   USE_PLAYER_DATA
 } from "@/controller/controller";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+
 
 
 export default function LadderLeague() {
@@ -66,7 +68,7 @@ export default function LadderLeague() {
 
   useEffect(() => {
 
-    console.log('===========', leagueType);
+    // console.log('===========', leagueType);
     // const lvls = ["3.0", "3.5", "4.0+"];
 
     const getData = async () => {
@@ -75,7 +77,7 @@ export default function LadderLeague() {
       // const res = await fetch(getMatchSheetUrlBasedOnLvl(activeLvlTab));
       const res = await fetch(getMatchSheetUrlInfo(activeLvlTab, leagueType).matchDataSheetUrl);
       const json = await res.json();
-      const playerMatchesCsv: any[] = transformSheetsAPIResponse(json.values);
+      let playerMatchesCsv: any[] = transformSheetsAPIResponse(json.values);
 
       // const res2 = await fetch(getPlayerDataSheetUrl);
       const res2 = await fetch(getMatchSheetUrlInfo(activeLvlTab, leagueType).playerDataSheetUrl);
@@ -86,8 +88,18 @@ export default function LadderLeague() {
       const filteredLvlPlayerData = playerDataCsv.filter(playerData => playerData.level === activeLvlTab);
       setPlayerData(filteredLvlPlayerData);
 
-      console.log("filtereredLvlPlayerData", filteredLvlPlayerData);
-      console.log("playerMatchesCsv", playerMatchesCsv);
+      // console.log("filtereredLvlPlayerData", filteredLvlPlayerData);
+      // console.log("playerMatchesCsv", playerMatchesCsv);
+
+
+      if (leagueType === 'mixed') {
+
+        playerMatchesCsv = merge2PalyersInto1Team(playerMatchesCsv).newSheetRows;
+
+        // console.log("new == playerMatchesCsv", playerMatchesCsv);
+      }
+
+
 
       const players = new Set();
 
@@ -114,6 +126,8 @@ export default function LadderLeague() {
           setStats(generateStandings(playerList, playerMatchesCsv));
 
         }
+
+      //  console.log(playerList, "===== generated stats: ", generateStandings(playerList, playerMatchesCsv));
       
       const sortedMatches = playerMatchesCsv.sort((a: any, b: any) => Number(b.week) - Number(a.week));
 
@@ -215,7 +229,7 @@ export default function LadderLeague() {
       </TabsList>
 
         <TabsContent value="standings">
-          <Standings stats={stats} playerData={playerData} level={activeLvlTab} loading={loading}/>
+          <Standings stats={stats} playerData={playerData} level={activeLvlTab} loading={loading} leagueType={leagueType}/>
         </TabsContent>
 
         <TabsContent value="schedule">

@@ -90,8 +90,8 @@ export default function Nav() {
                             {iMenu.text}
                         </div>
                         <ul  className=" "   >
-                            {iMenu.children?.map(child => (
-                                <li className="antonFont  py-3 pl-4 text-white text-[1rem] border-none"  >
+                            {iMenu.children?.map((child, index) => (
+                                <li className="antonFont  py-3 pl-4 text-white text-[1rem] border-none"  key={'k' + index}  >
                                 <NavLink to={child.link} state={{scrollTo: child.key}}>{child.text}</NavLink>
                             </li>
                             ))}
@@ -115,8 +115,8 @@ export default function Nav() {
                     TOURNAMENTS
                 </div>
                 <ul   className=" ">
-                    {tournamentsChildrenMenus.map((child) => (
-                        <li className="antonFont  py-3 pl-4 text-white text-[1rem] border-none"  >
+                    {tournamentsChildrenMenus.map((child, index) => (
+                        <li className="antonFont  py-3 pl-4 text-white text-[1rem] border-none"   key={'k2' + index}>
                             <NavLink to={child.link} state={{ scrollTo: child.key}}>{child.text}</NavLink>
                         </li>
                     ))}
@@ -166,15 +166,15 @@ export default function Nav() {
             </DropdownMenuTrigger>
 
             <DropdownMenuContent align="end" className="bg-[#45779c] min-w-[150px]">
-                    {ladderLeaguesMenus.map((iMenu) => (
-                    <DropdownMenuSub  >
+                    {ladderLeaguesMenus.map((iMenu, index) => (
+                    <DropdownMenuSub   key={'isub' + index}>
                         <DropdownMenuSubTrigger className="antonFont text-white/90 text-[1rem] border-none"  >
                             {iMenu.text}
                         </DropdownMenuSubTrigger>
                         <DropdownMenuPortal>
                             <DropdownMenuSubContent  className="bg-[#45779c] min-w-[150px]"   >
-                                {iMenu.children?.map(child => (
-                                    <DropdownMenuItem className="antonFont text-white text-xl border-none"  >
+                                {iMenu.children?.map((child, index) => (
+                                    <DropdownMenuItem className="antonFont text-white text-xl border-none"  key={'ki' + index} >
                                         <NavLink to={child.link} state={{ scrollTo: child.key}}>{child.text}</NavLink>
                                     </DropdownMenuItem>
                                 ))}
@@ -198,8 +198,8 @@ export default function Nav() {
                      </div>
                  </DropdownMenuTrigger>
                  <DropdownMenuContent align="end" className="bg-[#45779c] min-w-[150px]">
-                     {tournamentsChildrenMenus.map((child) => (
-                         <DropdownMenuItem className="antonFont text-white text-xl border-none"  >
+                     {tournamentsChildrenMenus.map((child, index) => (
+                         <DropdownMenuItem className="antonFont text-white text-xl border-none"  key={'kj' + index} >
                              <NavLink to={child.link} state={{ scrollTo: child.key}}>{child.text}</NavLink>
                          </DropdownMenuItem>
                      ))}

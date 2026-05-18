@@ -69,8 +69,8 @@ export default function Footer() {
                       <div className="flex flex-col gap-4">
                           <h3 className="font-bold antonFont">Partners</h3>
                           <ul className="flex flex-col gap-2">
-                              {partnerLogos.map((item) => (
-                                  <li className="mt-4">
+                              {partnerLogos.map((item, index) => (
+                                  <li className="mt-4" key={'k' + index}>
                                       <img src={item.logo}
                                            alt="Partner Logo"
                                            className="h-[5rem] object-contain opacity-80 hover:opacity-100 transition"/>
